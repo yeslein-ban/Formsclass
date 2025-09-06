@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5: Formulario de Registro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Registro de Usuarios</h1>
+        
+        <!-- Formulario de registro -->
+        <div class="formulario-seccion">
+            <h2>Nuevo Usuario</h2>
+            <form id="formularioRegistro">
+                <div class="campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                    <span class="error" id="errorNombre"></span>
+                </div>
+                
+                <div class="campo">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="error" id="errorEmail"></span>
+                </div>
+                
+                <div class="campo">
+                    <label for="edad">Edad:</label>
+                    <input type="number" id="edad" name="edad" min="18" max="100" required>
+                    <span class="error" id="errorEdad"></span>
+                </div>
+                
+                <div class="campo">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                    <span class="error" id="errorTelefono"></span>
+                </div>
+                
+                <div class="campo">
+                    <label for="ciudad">Ciudad:</label>
+                    <select id="ciudad" name="ciudad" required>
+                        <option value="">Selecciona una ciudad</option>
+                        <option value="madrid">Madrid</option>
+                        <option value="barcelona">Barcelona</option>
+                        <option value="valencia">Valencia</option>
+                        <option value="sevilla">Sevilla</option>
+                        <option value="bilbao">Bilbao</option>
+                        <option value="otra">Otra</option>
+                    </select>
+                    <span class="error" id="errorCiudad"></span>
+                </div>
+                
+                <div class="campo">
+                    <label for="intereses">Intereses:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="intereses" value="tecnologia"> Tecnología</label>
+                        <label><input type="checkbox" name="intereses" value="deportes"> Deportes</label>
+                        <label><input type="checkbox" name="intereses" value="musica"> Música</label>
+                        <label><input type="checkbox" name="intereses" value="viajes"> Viajes</label>
+                        <label><input type="checkbox" name="intereses" value="lectura"> Lectura</label>
+                    </div>
+                    <span class="error" id="errorIntereses"></span>
+                </div>
+                
+                <div class="campo">
+                    <label>
+                        <input type="checkbox" id="terminos" name="terminos" required>
+                        Acepto los términos y condiciones
+                    </label>
+                    <span class="error" id="errorTerminos"></span>
+                </div>
+                
+                <div class="botones">
+                    <button type="submit" id="btnRegistrar">Registrar Usuario</button>
+                    <button type="button" id="btnLimpiar">Limpiar Formulario</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Estadísticas -->
+        <div class="estadisticas">
+            <h3>Estadísticas</h3>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-numero" id="totalUsuarios">0</span>
+                    <span class="stat-label">Usuarios registrados</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-numero" id="promedioEdad">0</span>
+                    <span class="stat-label">Edad promedio</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-numero" id="ciudadPopular">-</span>
+                    <span class="stat-label">Ciudad más popular</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lista de usuarios registrados -->
+        <div class="usuarios-seccion">
+            <div class="usuarios-header">
+                <h3>Usuarios Registrados</h3>
+                <div class="filtros">
+                    <input type="text" id="buscarUsuario" placeholder="Buscar por nombre o email...">
+                    <select id="filtrarCiudad">
+                        <option value="">Todas las ciudades</option>
+                        <option value="madrid">Madrid</option>
+                        <option value="barcelona">Barcelona</option>
+                        <option value="valencia">Valencia</option>
+                        <option value="sevilla">Sevilla</option>
+                        <option value="bilbao">Bilbao</option>
+                        <option value="otra">Otra</option>
+                    </select>
+                    <button id="btnExportar">Exportar Lista</button>
+                    <button id="btnLimpiarLista">Limpiar Lista</button>
+                </div>
+            </div>
+            
+            <div id="listaUsuarios" class="lista-usuarios">
+                <p class="mensaje-vacio">No hay usuarios registrados aún.</p>
+            </div>
+        </div>
+        
+        <!-- Modal de confirmación -->
+        <div id="modalConfirmacion" class="modal">
+            <div class="modal-contenido">
+                <h3>Confirmar acción</h3>
+                <p id="mensajeConfirmacion"></p>
+                <div class="modal-botones">
+                    <button id="btnConfirmar" class="btn-confirmar">Confirmar</button>
+                    <button id="btnCancelar" class="btn-cancelar">Cancelar</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mensajes de notificación -->
+        <div id="notificacion" class="notificacion">
+            <span id="mensajeNotificacion"></span>
+            <button id="cerrarNotificacion">&times;</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
